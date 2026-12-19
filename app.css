@@ -332,11 +332,11 @@ details.bare>div{margin-top:var(--s2);padding-left:var(--s3);border-left:1px sol
   .mast .brand{font-size:20px}
   .mast .navtabs{display:none}
   .theme .w{display:none}
-  .phonebar{display:flex;position:fixed;z-index:50;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:0 max(var(--s2),env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(var(--s2),env(safe-area-inset-left,0px))}
+  .phonebar{display:flex;position:fixed;z-index:50;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:0 max(var(--s2),env(safe-area-inset-right,0px)) var(--safe-b,env(safe-area-inset-bottom,0px)) max(var(--s2),env(safe-area-inset-left,0px))}
   .phonebar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-top:2px solid transparent;font-family:var(--f-ui);font-size:var(--t-xs);font-weight:500;color:var(--ink-2);text-decoration:none}
   .phonebar a[aria-current="page"]{color:var(--ink);border-top-color:var(--gold)}
   .phonebar .ic{width:19px;height:19px}
-  body.has-phonebar{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  body.has-phonebar{padding-bottom:calc(60px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
 }
 @media (prefers-reduced-motion:reduce){.btn:active,.ibtn:active{transform:none}}
 

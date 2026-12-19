@@ -684,16 +684,17 @@ html:has(.story) { scroll-snap-type: y mandatory; }
   html:has(.story) { scroll-snap-type: y proximity; }
   .story-plate {
     --art-height: 55svh;
+    --art-cap: 100svh;      /* on phones this is lowered so the text below always has room */
     --plate-gutter: max(20px, env(safe-area-inset-left, 0px));
     --rail-clearance: calc(46px + env(safe-area-inset-right, 0px));
   }
-  .plate-visual { height: var(--art-height); }
+  .plate-visual { height: min(var(--art-height), var(--art-cap)); }
   .story-plate .plate-visual::after {
     background: linear-gradient(0deg, #15110d, #15110d00 21%);
   }
   .story-plate .plate-copy {
     display: block;
-    inset: var(--art-height) 0 var(--phone-nav);
+    inset: min(var(--art-height), var(--art-cap)) 0 var(--phone-nav);
     padding: 12px var(--rail-clearance) 26px var(--plate-gutter);
     overflow-y: auto;
     overscroll-behavior: none contain;
@@ -781,9 +782,12 @@ html:has(.story) { scroll-snap-type: y mandatory; }
 @media (max-width: 760px) {
   .story {
     --mast-height: 56px;
-    --phone-nav: calc(59px + env(safe-area-inset-bottom, 0px));
+    --phone-nav: calc(59px + var(--safe-b, env(safe-area-inset-bottom, 0px)));
     --count-clearance: 32px;
   }
+  /* The picture gives way before the text does: whatever the height of the screen (an app's own browser takes a good
+     part of it), the text keeps about 300px. */
+  .story-plate { --art-cap: max(170px, calc(100svh - var(--phone-nav) - var(--count-clearance) - 300px)); }
   .story.has-phonebar { padding-bottom: 0; }
   .story .phonebar { min-block-size: var(--phone-nav); }
   .story-plate .plate-copy {

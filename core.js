@@ -16,6 +16,11 @@ const navLinks = (cur) => LAYERS.map(([h, w, i]) => `<a href="${h}"${w === cur ?
 const layersNav = (cur) => `<nav class="navtabs" aria-label="Layers">${navLinks(cur)}</nav>`;
 
 function masthead(cur) {
+  /* Inside another app's browser (X, Instagram) the app's own bars already cover the strip at the bottom of the screen, but
+     the phone still reports that strip as space to leave free, which lifts this bar and leaves a gap under it. When the
+     page is plainly not reaching the bottom of the screen, leave no gap. */
+  const safe = () => { const lost = (screen.height || 0) - innerHeight; document.documentElement.style.setProperty('--safe-b', lost > 130 ? '0px' : 'env(safe-area-inset-bottom, 0px)'); };
+  safe(); addEventListener('resize', safe);
   document.body.classList.add('has-phonebar');
   document.body.insertAdjacentHTML('beforeend', `<nav class="phonebar" aria-label="Layers">${navLinks(cur)}</nav>`);
   return `<header class="mast over"><a class="brand" href="index.html">${BRAND}The Path Beyond Maps</a>${layersNav(cur)}<div class="right"><button class="theme" type="button" data-theme-switch></button></div></header>`;
