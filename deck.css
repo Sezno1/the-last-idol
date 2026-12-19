@@ -86,6 +86,16 @@ html.deck .site-footer {
   box-shadow: 0 -24px 60px #0000005c;
 }
 html.deck .site-footer.is-open { translate: 0 0; }
+/* Closed means gone, not only moved below the edge: an in-app browser that changes the height of the screen (X, Instagram)
+   would otherwise let the top row of links show over the bottom of every plate. */
+html.deck .site-footer { visibility: hidden; transition: translate .8s cubic-bezier(.77, 0, .18, 1), visibility 0s .8s; }
+html.deck .site-footer.is-open { visibility: visible; transition: translate .8s cubic-bezier(.77, 0, .18, 1), visibility 0s; }
+/* On a phone the footer is a last screen of its own, after the final plate, and never lies over a plate's text. */
+@media (max-width: 820px) {
+  html.deck .site-footer { inset: 0; max-height: none; z-index: 24; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-top: calc(var(--mast-height, 56px) + 16px); box-shadow: none; }
+  html.deck .site-footer nav { flex-direction: column; gap: 4px; }
+  html.deck .site-footer nav a { font-size: 19px; min-height: 52px; }
+}
 html.deck body.has-phonebar .site-footer { padding-bottom: calc(24px + var(--phone-nav, 0px)); }
 
 /* A quiet cue on the first plate that the deck moves. */

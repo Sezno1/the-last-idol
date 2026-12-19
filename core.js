@@ -2,6 +2,7 @@
 const ICONS = {
   back: '<path d="M16 10H4.4M9 5.2 4.2 10 9 14.8"/>',
   arrow: '<path d="M4 10h11.6M11 5.2l4.8 4.8L11 14.8"/>',
+  table: '<path d="M3.5 3.5h13v13h-13Z"/><path d="M3.5 7.8h13M3.5 12.2h13M7.8 3.5v13M12.2 3.5v13"/>',
   door: '<path d="M5 17V7.5a5 5 0 0 1 10 0V17"/><path d="M3 17h14"/><circle cx="12.2" cy="12" r=".6" fill="currentColor"/>',
   video: '<path d="M4 5h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="m8 7 5 3-5 3Z"/>',
   idol: '<path d="M10 3.2a2.1 2.1 0 0 1 2.1 2.1v.4c1.7 1.1 2.6 3.4 2.6 6.1v4.4H5.3v-4.4c0-2.7.9-5 2.6-6.1v-.4A2.1 2.1 0 0 1 10 3.2Z"/><path d="M3.5 16.2h13M7.9 9.6l4.4 2.6"/>',
