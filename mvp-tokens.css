@@ -1,0 +1,78 @@
+/* =====================================================================
+   The Path Beyond Maps · MVP design system (2026-11-29)
+   One file for every MVP page: the Atlas, the explainer, entries.
+
+   Concept: a blank ground (white by day, black by night) and three metals.
+   The art and the diagrams carry the colour; the page stays quiet.
+   Gold = the accent and "the centre". Silver and bronze join gold only
+   where the philosophy needs three: Lens = silver, Maps = gold, Acts = bronze.
+   No red, green or blue. No italics. No gradients behind text.
+   ===================================================================== */
+@import url('assets/type/mvp-fonts.css');
+
+:root{
+  /* ground and ink (a slight warm bias toward the gold, never grey-blue) */
+  --bg:#FFFFFF;
+  --raise:#FFFFFF;           /* windows, popovers */
+  --sunk:#F6F5F2;            /* wells, hovered rows */
+  --ink:#15140F;             /* text, primary marks */
+  --ink-2:#55524A;           /* secondary text */
+  --ink-3:#716D64;           /* labels, hints */
+  --line:#E6E3DC;            /* hairlines */
+  --line-2:#CFCBC1;          /* stronger rules, inputs */
+  /* the three metals */
+  --gold:#9E7B2C;   --gold-soft:rgba(158,123,44,.12);
+  --silver:#767B85;
+  --bronze:#8E4E33;
+  --danger:#8E4E33;          /* cautions use bronze, set apart by a rule, not by red */
+  --shadow:0 1px 2px rgba(21,20,15,.06),0 12px 32px rgba(21,20,15,.10);
+  color-scheme:light;
+
+  /* type: display / reading / interface */
+  /* Newsreader for headings and reading (Connor chose option D, 2026-11-30); its optical sizes make the big cut sharper and the text cut sturdier */
+  --f-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --f-read:'Newsreader',Georgia,serif;
+  --f-ui:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* type scale (1.25 ratio from 16) */
+  --t-xs:12px; --t-sm:13px; --t-base:16px; --t-md:18px; --t-lg:21px; --t-xl:26px; --t-2xl:34px; --t-3xl:48px; --t-4xl:68px; --t-5xl:104px;
+  /* spacing (4px base) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:144px;
+  --r-sm:3px; --r-md:6px;    /* small radii only; nothing is a pill except the theme switch */
+  --measure:62ch;
+  /* headings, fluid between phone and laptop: hero > page title > section > sub-heading */
+  --d-hero:clamp(44px,6.2vw,92px); --d-title:clamp(36px,4.8vw,68px); --d-title-long:clamp(30px,3.6vw,52px); --d-section:clamp(27px,2.9vw,40px); --d-sub:clamp(19px,1.7vw,23px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0A09; --raise:#121210; --sunk:#171715; --ink:#EDEAE2; --ink-2:#ABA699; --ink-3:#8F8B81; --line:#23221F; --line-2:#36342F;
+    --gold:#CDAE66; --gold-soft:rgba(205,174,102,.14); --silver:#B7BAC0; --bronze:#C47F5A; --danger:#C47F5A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.5); color-scheme:dark }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0A09; --raise:#121210; --sunk:#171715; --ink:#EDEAE2; --ink-2:#ABA699; --ink-3:#8F8B81; --line:#23221F; --line-2:#36342F;
+  --gold:#CDAE66; --gold-soft:rgba(205,174,102,.14); --silver:#B7BAC0; --bronze:#C47F5A; --danger:#C47F5A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.5); color-scheme:dark }
+
+*{box-sizing:border-box}
+html{font-optical-sizing:auto;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-read);font-size:var(--t-md);line-height:1.6;transition:background .3s,color .3s}
+em,i,cite,address,dfn,var{font-style:normal}           /* no italics anywhere */
+/* big headings at the display optical size; smaller headings at weight 500 (Connor, option D, 2026-11-30) */
+h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.06;letter-spacing:-.018em;margin:0;text-wrap:balance}
+h3,h4{font-family:var(--f-read);font-weight:500;line-height:1.25;letter-spacing:-.005em;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--line-2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.label{font-family:var(--f-ui);font-size:var(--t-xs);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.ui{font-family:var(--f-ui)}
+
+/* the theme switch: one small control, top right on every page */
+.theme{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--f-ui);font-size:var(--t-sm);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--line-2)}
+.theme svg{width:16px;height:16px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* the day/night switch stays small to the eye but gets a full finger-sized touch area */
+.theme{position:relative}
+@media (pointer:coarse){.theme::after{content:'';position:absolute;inset:-10px -2px}}

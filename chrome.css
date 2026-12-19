@@ -1,0 +1,10 @@
+/* ---------- Home only: the top bar sits on the opening's night sky, see-through, in day and night alike ---------- */
+.mast.over{position:absolute;top:0;left:0;right:0;background:transparent;border-bottom-color:rgba(205,174,102,.16);
+  --ink:#EDEAE2;--ink-2:#ABA699;--ink-3:#8F8B81;--line:rgba(205,174,102,.2);--line-2:rgba(205,174,102,.3);--raise:rgba(255,255,255,.06);--fill:rgba(255,255,255,.08);--fill-h:rgba(255,255,255,.14);--sunk:rgba(255,255,255,.08);--gold-tint:rgba(205,174,102,.18);--gold-tint-h:rgba(205,174,102,.28);--gold-ink:#CDAE66;--gold:#CDAE66;color:#EDEAE2}
+.mast.over .theme .track svg{background:#EDEAE2;color:#131311}
+@media (max-width:820px){.mast.over .theme .track svg{background:none;color:#EDEAE2}}
+.site-footer{width:min(1192px,calc(100% - 2 * var(--s6)));margin-inline:auto;border-top:1px solid var(--line-2);padding-block:18px 40px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,36px)}
+.site-footer nav a{font:500 14px var(--f-ui);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.site-footer nav a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.ai-note{max-width:69ch;color:var(--ink-3);font:400 12px/1.7 var(--f-ui);margin:8px 0 0}

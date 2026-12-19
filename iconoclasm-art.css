@@ -1,0 +1,194 @@
+/* The tones and shadows live in the WebPs. These selectors also cover the
+   study-object thumbnails, which use their own smaller baked shadows. */
+.story .ground img,
+.story :is(#break, #take-in, #last-image) .ground img,
+.story .act-stage,
+.story .exhibit-view img,
+.story .exhibit-list button img,
+.story .shadow-objects img,
+.story .practice-stage img:first-child,
+.story #world .calf-illustration {
+  filter: none;
+}
+
+/* These are shadows of the whole act silhouette. The original layers can still
+   move independently of the ground, and the shared layers in Plate II and the
+   poster keep their original files. */
+#contain .act-stage { --stage-shadow: url("assets/art/v8-art/contain-shadow.webp"); }
+#charge .act-stage { --stage-shadow: url("assets/art/v8-art/charge-shadow.webp"); }
+#break .act-stage { --stage-shadow: url("assets/art/v8-art/break-shadow.webp"); }
+
+.act-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--stage-shadow) center / contain no-repeat;
+}
+
+/* The baked cutouts have a quarter of their original canvas added on each
+   edge. Expand the box by the same factor to keep the subject registered. */
+.story .shadow-objects img,
+#world :is(.exhibit-view, .exhibit-list) img:not(.calf-illustration) {
+  scale: 1.5;
+}
+
+#world .ganesha-illustration {
+  mask-size: 66.6667% 66.6667%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+
+#world [data-scene-art="serpent"] img { content: url("assets/art/v8-art/serpent.webp"); }
+#world [data-scene-art="statue"] img { content: url("assets/art/v8-art/statue.webp"); }
+#world [data-scene-art="sand"] img { content: url("assets/art/v8-art/sand.webp"); }
+#world [data-scene-art="mirror"] img { content: url("assets/art/v8-art/case-mirror.webp"); }
+#world [data-scene-art="ganesha"] img { content: url("assets/art/v8-art/ganesha.webp"); }
+#world [data-scene-art="teoqualo"] img { content: url("assets/art/v8-art/teoqualo.webp"); }
+#world [data-choice="serpent"] img { content: url("assets/art/v8-art/serpent-thumb.webp"); }
+#world [data-choice="statue"] img { content: url("assets/art/v8-art/statue-thumb.webp"); }
+#world [data-choice="sand"] img { content: url("assets/art/v8-art/sand-thumb.webp"); }
+#world [data-choice="mirror"] img { content: url("assets/art/v8-art/case-mirror-thumb.webp"); }
+#world [data-choice="ganesha"] img { content: url("assets/art/v8-art/ganesha-thumb.webp"); }
+#world [data-choice="teoqualo"] img { content: url("assets/art/v8-art/teoqualo-thumb.webp"); }
+
+/* An art frame is the actual rendered image rectangle. Each wick point and
+   flame size is measured in source pixels, and inherits the artwork's crop. */
+.art-frame {
+  position: absolute;
+  width: var(--frame-width);
+  height: var(--frame-height);
+  left: calc((100cqw - var(--frame-width)) * var(--frame-x, .5));
+  top: calc((100cqh - var(--frame-height)) * var(--frame-y, .5));
+}
+
+#shrine .art-frame {
+  --frame-width: max(100cqw, 150cqh);
+  --frame-height: calc(var(--frame-width) / 1.5);
+}
+
+#shrine .wick-left {
+  --wick-x: calc(553 / 1536 * 100%);
+  --wick-y: calc(791 / 1024 * 100%);
+  --flame-width: calc(32 / 1536 * 100%);
+  --flame-height: calc(38 / 1024 * 100%);
+  --flicker-delay: -.62s;
+}
+
+#shrine .wick-right {
+  --wick-x: calc(1284 / 1536 * 100%);
+  --wick-y: calc(791 / 1024 * 100%);
+  --flame-width: calc(32 / 1536 * 100%);
+  --flame-height: calc(44 / 1024 * 100%);
+  --flicker-delay: -1.4s;
+}
+
+#charge .act-stage,
+#why .example-stage [data-scene-art="charge"] {
+  container-type: size;
+  --charge-width: min(100cqw, calc(100cqh * 880 / 820));
+  --charge-height: calc(var(--charge-width) * 820 / 880);
+}
+
+#charge .art-frame {
+  --frame-width: var(--charge-width);
+  --frame-height: var(--charge-height);
+}
+
+#charge .wick-flame {
+  --wick-x: calc(567.5 / 880 * 100%);
+  --wick-y: calc(535 / 820 * 100%);
+  --flame-width: calc(24 / 880 * 100%);
+  --flame-height: calc(36 / 820 * 100%);
+}
+
+/* Plate II reuses Plate IV's unlit candle layer. Register its flame in the
+   same 880 × 820 contain rectangle with a pseudo-element. */
+
+#why .example-stage [data-scene-art="charge"]::after {
+  content: "";
+  --wick-x: calc(50% + var(--charge-width) * (567.5 / 880 - .5));
+  --wick-y: calc(50% + var(--charge-height) * (535 / 820 - .5));
+  --flame-width: calc(var(--charge-width) * 24 / 880);
+  --flame-height: calc(var(--charge-height) * 36 / 820);
+  background: url("assets/art/v8-art/charge-flame.webp") center / 100% 100% no-repeat,
+              radial-gradient(ellipse at 50% 85%, #eb9c3a28, transparent 75%);
+}
+
+#practice [data-scene-art="feed"] .art-frame {
+  --frame-width: max(100cqw, 200cqh);
+  --frame-height: calc(var(--frame-width) / 2);
+  --frame-x: .18;
+}
+
+#practice [data-scene-art="feed"] img { animation: none; }
+
+#practice .wick-flame {
+  --wick-x: calc(115.5 / 960 * 100%);
+  --wick-y: calc(142 / 480 * 100%);
+  --flame-width: calc(27 / 960 * 100%);
+  --flame-height: calc(37 / 480 * 100%);
+}
+
+.wick-flame,
+#why .example-stage [data-scene-art="charge"]::after {
+  position: absolute;
+  left: var(--wick-x);
+  top: var(--wick-y);
+  width: var(--flame-width);
+  height: var(--flame-height);
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+}
+
+.wick-flame::before {
+  content: "";
+  position: absolute;
+  inset: -10% -55% -40%;
+  background: radial-gradient(ellipse at 50% 65%, #ed9f3b36, transparent 68%);
+}
+
+.is-current .wick-flame,
+#why.is-current .example-stage [data-scene-art="charge"].is-selected::after {
+  animation: wick-flicker 2.1s ease-in-out var(--flicker-delay, 0s) infinite;
+}
+
+@keyframes wick-flicker {
+  0%, 100% { transform: scale(1); opacity: .96; }
+  25% { transform: skewX(4deg) scale(.94, 1.04); opacity: .89; }
+  52% { transform: skewX(-3deg) scale(1.06, .95); opacity: .98; }
+  76% { transform: skewX(2deg) scale(.99, 1.08); opacity: .92; }
+}
+
+#take-in .plate-visual {
+  --bread-ratio: calc(1800 / 1013);
+  --frame-width: max(100cqw, calc(100cqh * var(--bread-ratio)));
+  --frame-height: calc(var(--frame-width) / var(--bread-ratio));
+  background: #090808;
+}
+
+#take-in .ground { scale: 1; }
+
+#take-in .mark-button {
+  left: calc((100cqw - var(--frame-width)) * .5 + var(--frame-width) * var(--x));
+  top: calc((100cqh - var(--frame-height)) * var(--frame-y, .5) + var(--frame-height) * var(--y));
+}
+
+@media (max-width: 1000px) {
+  #practice [data-scene-art="feed"] .art-frame { --frame-x: .1; }
+
+  #take-in .plate-visual {
+    --frame-width: max(100cqw, min(152cqw, calc(100cqh * var(--bread-ratio))));
+    --frame-y: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  #take-in { --art-height: 45svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-current .wick-flame,
+  #why.is-current .example-stage [data-scene-art="charge"].is-selected::after {
+    animation: none;
+  }
+}
